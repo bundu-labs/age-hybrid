@@ -5,8 +5,8 @@ name: Publish
 # already say the same version, so what is published is exactly what the tag points at.
 #
 # A dry run (the default) packages and verifies the crate and uploads nothing. A real publish
-# needs the `release` environment (restricted to `v*` tags) and its CARGO_REGISTRY_TOKEN
-# secret. Dispatch it with `--ref v<version>`: a run uses the workflow file at that tag, and the
+# needs the `release` environment (restricted to `v*` tags) and the crate's trusted publisher
+# setting on crates.io (no stored token). Dispatch it with `--ref v<version>`: a run uses the workflow file at that tag, and the
 # environment refuses a branch. A published version can be yanked, never replaced. No secret is printed.
 
 on:
@@ -36,6 +36,7 @@ jobs:
     permissions:
       contents: read
       checks: read # to read the CI results of the tagged commit
+      id-token: write # trusted publishing (OIDC) to crates.io
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,10 +85,17 @@ jobs:
       - name: Dry run
         run: cargo publish --dry-run --locked
 
+      # Trusted publishing: crates.io swaps this run's OIDC identity (repository, workflow file and
+      # `release` environment, configured on the crate) for a short-lived token. There is no
+      # stored secret.
+      - name: Get a short-lived crates.io token
+        if: ${{ !inputs.dry_run }}
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
       - name: Publish
         if: ${{ !inputs.dry_run }}
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        # Trusted publishing needs the crate to exist first; the first release uses the token.
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         # Dispatch with --ref v<version>: the `release` environment accepts tags only.
-        run: cargo publish --locked # zizmor: ignore[use-trusted-publishing]
+        run: cargo publish --locked

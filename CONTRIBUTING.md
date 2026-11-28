@@ -28,7 +28,7 @@ or tighten a guarantee.
    The workflow refuses to upload unless CI (formatting and tests, the pinned Go `age` interop
    job and the MSRV job) is green for the tagged commit. Run the dry run first. A published
    version can be yanked, never replaced; tags are protected, so a mistake means a new version.
-4. Check it: `cargo info nyuchi-age-hybrid@X.Y.Z` from a clean directory.
+4. Check it: `cargo info bundu-age-hybrid@X.Y.Z` from a clean directory.
 
 Security issues: see [SECURITY.md](SECURITY.md). Conduct:
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

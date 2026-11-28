@@ -1,6 +1,6 @@
 name: Publish
 
-# Publishes this crate to crates.io as `nyuchi-age-hybrid`. Manual only. The version to publish
+# Publishes this crate to crates.io as `bundu-age-hybrid`. Manual only. The version to publish
 # is the tag you name (without the v): the tag must exist, and Cargo.toml at that tag must
 # already say the same version, so what is published is exactly what the tag points at.
 #
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release tag to publish, without the v (for example 0.2.2)"
+        description: "Release tag to publish, without the v (for example 0.2.4)"
         type: string
         required: true
       dry_run:

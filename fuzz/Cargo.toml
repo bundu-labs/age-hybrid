@@ -8,7 +8,7 @@ edition = "2021"
 cargo-fuzz = true
 
 [dependencies]
-age-hybrid = { package = "nyuchi-age-hybrid", path = ".." }
+age-hybrid = { package = "bundu-age-hybrid", path = ".." }
 arbitrary = { version = "1", features = ["derive"] }
 libfuzzer-sys = "0.4"
 

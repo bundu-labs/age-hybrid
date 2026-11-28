@@ -1,0 +1,57 @@
+[package]
+name = "age-hybrid-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+age-hybrid = { package = "nyuchi-age-hybrid", path = ".." }
+arbitrary = { version = "1", features = ["derive"] }
+libfuzzer-sys = "0.4"
+
+[workspace]
+
+[[bin]]
+name = "parse_keys"
+path = "fuzz_targets/parse_keys.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "unwrap_stanza"
+path = "fuzz_targets/unwrap_stanza.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decrypt_file"
+path = "fuzz_targets/decrypt_file.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_header"
+path = "fuzz_targets/parse_header.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "header_bounded"
+path = "fuzz_targets/header_bounded.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stream_reader"
+path = "fuzz_targets/stream_reader.rs"
+test = false
+doc = false
+bench = false

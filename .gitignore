@@ -1,0 +1,10 @@
+/target
+.DS_Store
+*.age
+*.key
+.env*
+CLAUDE.md
+.claude/
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts

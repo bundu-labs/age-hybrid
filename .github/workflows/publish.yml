@@ -1,0 +1,68 @@
+name: Publish
+
+# Publishes this crate to crates.io as `nyuchi-age-hybrid`. Manual only. The version to publish
+# is the tag you name (without the v): the tag must exist, and Cargo.toml at that tag must
+# already say the same version, so what is published is exactly what the tag points at.
+#
+# A dry run (the default) packages and verifies the crate and uploads nothing. A real publish
+# needs the `release` environment (restricted to `v*` tags) and its CARGO_REGISTRY_TOKEN
+# secret. A published version can be yanked, never replaced. No secret is printed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag to publish, without the v (for example 0.2.2)"
+        type: string
+        required: true
+      dry_run:
+        description: "Package and verify only; upload nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ inputs.version }}
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+
+      - name: Check the tag, the crate version and the changelog agree
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad version $VERSION"; exit 1; }
+          have=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          [ "$have" = "$VERSION" ] || { echo "::error::Cargo.toml says $have, the tag says $VERSION"; exit 1; }
+          grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+          grep -m1 '^name' Cargo.toml
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Dry run
+        run: cargo publish --dry-run --locked
+
+      - name: Publish
+        if: ${{ !inputs.dry_run }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        # Trusted publishing needs the crate to exist first; the first release uses the token.
+        run: cargo publish --locked # zizmor: ignore[use-trusted-publishing]

@@ -1,0 +1,9 @@
+# Prettier ignore for this repository.
+.git/
+target/
+LICENSE
+.github/CODEOWNERS
+# YAML is handled by yamllint and actionlint.
+*.yml
+*.yaml
+Cargo.lock

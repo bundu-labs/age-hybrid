@@ -17,8 +17,8 @@ name = "age-hybrid-fuzz"
 version = "0.0.0"
 dependencies = [
  "arbitrary",
+ "bundu-age-hybrid",
  "libfuzzer-sys",
- "nyuchi-age-hybrid",
 ]
 
 [[package]]
@@ -55,6 +55,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
 dependencies = [
  "hybrid-array",
+ "zeroize",
+]
+
+[[package]]
+name = "bundu-age-hybrid"
+version = "0.2.4"
+dependencies = [
+ "base64",
+ "bech32",
+ "chacha20poly1305",
+ "getrandom",
+ "hkdf",
+ "hmac",
+ "hpke",
+ "scrypt",
+ "sha2",
+ "x-wing",
+ "x25519-dalek",
  "zeroize",
 ]
 
@@ -369,24 +387,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
-]
-
-[[package]]
-name = "nyuchi-age-hybrid"
-version = "0.2.2"
-dependencies = [
- "base64",
- "bech32",
- "chacha20poly1305",
- "getrandom",
- "hkdf",
- "hmac",
- "hpke",
- "scrypt",
- "sha2",
- "x-wing",
- "x25519-dalek",
- "zeroize",
 ]
 
 [[package]]

@@ -1,6 +1,6 @@
 # Security policy
 
-nyuchi-age-hybrid (the `age-hybrid` repository) is cryptographic glue for a post-quantum age recipient, so
+bundu-age-hybrid (the `age-hybrid` repository) is cryptographic glue for a post-quantum age recipient, so
 vulnerabilities matter. Please report them privately.
 
 ## Reporting

@@ -1,8 +1,8 @@
-# nyuchi-age-hybrid
+# bundu-age-hybrid
 
 [![CI](https://github.com/bundu-labs/age-hybrid/actions/workflows/ci.yml/badge.svg)](https://github.com/bundu-labs/age-hybrid/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/nyuchi-age-hybrid.svg)](https://crates.io/crates/nyuchi-age-hybrid)
-[![docs.rs](https://img.shields.io/docsrs/nyuchi-age-hybrid)](https://docs.rs/nyuchi-age-hybrid)
+[![crates.io](https://img.shields.io/crates/v/bundu-age-hybrid.svg)](https://crates.io/crates/bundu-age-hybrid)
+[![docs.rs](https://img.shields.io/docsrs/bundu-age-hybrid)](https://docs.rs/bundu-age-hybrid)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 A small Rust implementation of the [age](https://c2sp.org/age) file format with the hybrid
@@ -11,7 +11,7 @@ post-quantum recipient: ML-KEM-768 + X25519, the `mlkem768x25519` type of the
 Files are wire compatible with Go `age` 1.3 and later (`age1pq1...` recipients,
 `AGE-SECRET-KEY-PQ-1...` identities).
 
-It is published on crates.io as **`nyuchi-age-hybrid`**; the library is imported as
+It is published on crates.io as **`bundu-age-hybrid`**; the library is imported as
 `age_hybrid`, and the repository is `bundu-labs/age-hybrid`.
 
 > **Read this before relying on it.** This crate has had **one independent AI-assisted review
@@ -39,13 +39,13 @@ It does not depend on the `age` crate. `age` 0.11 pulls in unmaintained build-ti
 ## Install
 
 ```sh
-cargo add nyuchi-age-hybrid
+cargo add bundu-age-hybrid
 ```
 
 or in `Cargo.toml`:
 
 ```toml
-nyuchi-age-hybrid = "0.2.3"
+bundu-age-hybrid = "0.2.4"
 ```
 
 Minimum supported Rust version: **1.88** (set by the dependency lock; checked in CI).
@@ -82,7 +82,7 @@ above is also compiled as a doc test (`cargo test --doc`).
 - `x25519`, `scrypt`: The classical X25519 and the passphrase recipients and identities.
 - `StreamWriter`, `StreamReader`, `NONCE_LEN`: The STREAM payload layer, for custom containers.
 
-Full documentation: <https://docs.rs/nyuchi-age-hybrid>.
+Full documentation: <https://docs.rs/bundu-age-hybrid>.
 
 ## Security properties
 

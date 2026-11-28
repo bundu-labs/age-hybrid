@@ -6,9 +6,17 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-28
+
+The first release on crates.io, as **`bundu-age-hybrid`** (the library is still imported as `age_hybrid`). `v0.2.2` and `v0.2.3` were tagged but **never published**: `v0.2.2`'s publish dry run failed because the test step needed the Go `age` binary, and `v0.2.3` was built for an earlier crate name that was dropped before anything was uploaded. 0.2.4 has the same library code as both.
+
+### Changed
+
+- The crates.io package is named `bundu-age-hybrid`, after the project that owns it (crate names carry their project's prefix). `[lib] name = "age_hybrid"` keeps the import path.
+
 ## [0.2.3] - 2026-11-28
 
-The first release on crates.io. `v0.2.2` was tagged but **never published**: its publish dry run failed because the test step needed the Go `age` binary. 0.2.3 has the same library code as 0.2.2.
+Tagged, **not published to crates.io**: it was prepared for an earlier crate name that was dropped. It contained the changes below.
 
 ### Changed
 
@@ -21,7 +29,7 @@ The first release on crates.io. `v0.2.2` was tagged but **never published**: its
 
 ## [0.2.2] - 2026-11-28
 
-The first public release, published on crates.io as `nyuchi-age-hybrid` (the library is still imported as `age_hybrid`). It contains everything that was developed and independently reviewed in the private repository, which is why the sections below describe the whole crate rather than only the last step.
+Prepared as the first public release, but **never published to crates.io** (see 0.2.4). It contains everything that was developed and independently reviewed in the private repository, which is why the sections below describe the whole crate rather than only the last step.
 
 ### Pre-release history
 
@@ -29,7 +37,7 @@ This repository starts from a single squashed commit of the reviewed tree. The g
 
 ### Packaging
 
-- The crates.io package is named `nyuchi-age-hybrid`; `[lib] name = "age_hybrid"` keeps the import path.
+- The package was renamed for crates.io (see 0.2.4); `[lib] name = "age_hybrid"` keeps the import path.
 - The minimum supported Rust version is 1.88 (it was stated as 1.87, which the dependency lock does not build on).
 - `#![deny(missing_docs)]`; the `exclude` list keeps `fuzz/`, `tests/` and CI files out of the package.
 

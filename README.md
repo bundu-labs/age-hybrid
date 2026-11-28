@@ -42,6 +42,12 @@ It does not depend on the `age` crate. `age` 0.11 pulls in unmaintained build-ti
 cargo add nyuchi-age-hybrid
 ```
 
+or in `Cargo.toml`:
+
+```toml
+nyuchi-age-hybrid = "0.2.3"
+```
+
 Minimum supported Rust version: **1.88** (set by the dependency lock; checked in CI).
 
 ## Use
@@ -139,7 +145,8 @@ in CI; the result is current as of each run, not a statement about unknown flaws
 The crate follows [Semantic Versioning](https://semver.org/) and is pre-1.0: a minor release may
 change the API. Releases are Git tags `vX.Y.Z` on `main`; the version in `Cargo.toml` must equal
 the tag. A tag is published to crates.io by a manual workflow (dry run by default) in a protected
-environment. Only the latest release and `main` receive fixes. The [CHANGELOG](CHANGELOG.md)
+environment, dispatched with `--ref v<version>` (see [CONTRIBUTING.md](CONTRIBUTING.md)); it
+refuses to publish a commit whose CI is not green. Only the latest release and `main` receive fixes. The [CHANGELOG](CHANGELOG.md)
 lists every release, including the pre-release history of the private repository this one grew
 out of.
 

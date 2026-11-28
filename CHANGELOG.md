@@ -6,6 +6,19 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-28
+
+The first release on crates.io. `v0.2.2` was tagged but **never published**: its publish dry run failed because the test step needed the Go `age` binary. 0.2.3 has the same library code as 0.2.2.
+
+### Changed
+
+- The publish workflow requires the CI checks (formatting and tests, the pinned Go `age` interop job and the MSRV job) to be green for the tagged commit before it uploads anything, and its own test step no longer depends on the Go binary.
+
+### Added
+
+- A CI job that builds with the crate's minimum supported Rust version, 1.88.
+- Release documentation: publishing is dispatched with `--ref v<version>`.
+
 ## [0.2.2] - 2026-11-28
 
 The first public release, published on crates.io as `nyuchi-age-hybrid` (the library is still imported as `age_hybrid`). It contains everything that was developed and independently reviewed in the private repository, which is why the sections below describe the whole crate rather than only the last step.

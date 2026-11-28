@@ -82,3 +82,18 @@ jobs:
           for t in parse_keys parse_header header_bounded unwrap_stanza decrypt_file stream_reader; do
             cargo fuzz run "$t" -- -max_total_time=30 -rss_limit_mb=2048 "fuzz/seeds/$t"
           done
+
+  msrv:
+    name: MSRV (Rust 1.88)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The job's toolchain is the crate's rust-version
+        run: grep -qx 'rust-version = "1.88"' Cargo.toml
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: "1.88"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo check --locked --all-targets

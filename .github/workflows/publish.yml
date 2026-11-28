@@ -6,7 +6,8 @@ name: Publish
 #
 # A dry run (the default) packages and verifies the crate and uploads nothing. A real publish
 # needs the `release` environment (restricted to `v*` tags) and its CARGO_REGISTRY_TOKEN
-# secret. A published version can be yanked, never replaced. No secret is printed.
+# secret. Dispatch it with `--ref v<version>`: a run uses the workflow file at that tag, and the
+# environment refuses a branch. A published version can be yanked, never replaced. No secret is printed.
 
 on:
   workflow_dispatch:
@@ -20,8 +21,7 @@ on:
         type: boolean
         default: true
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: publish
@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: release
+    permissions:
+      contents: read
+      checks: read # to read the CI results of the tagged commit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,7 +57,27 @@ jobs:
           grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
           grep -m1 '^name' Cargo.toml
 
+      # Fail closed: the commit the tag points at must have passed CI, including the pinned
+      # Go age interop job, before anything is published. A missing or running check blocks.
+      - name: Require green CI on the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          runs=$(gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '.check_runs[] | [.name, .conclusion // "none"] | @tsv')
+          for need in "fmt, clippy, test" "interop with Go age" "MSRV (Rust 1.88)"; do
+            got=$(printf '%s\n' "$runs" | awk -F'\t' -v n="$need" '$1 == n { print $2 }' | sort -u | tr '\n' ' ')
+            echo "$need: ${got:-missing}"
+            [ "$got" = "success " ] || { echo "::error::CI check '$need' is not green for $SHA"; exit 1; }
+          done
+
+      # The Go binary is not installed here, so the interop tests are skipped on purpose:
+      # the pinned interop job above has already run them for this commit.
       - name: Test
+        env:
+          AGE_INTEROP_OPTIONAL: "1"
         run: cargo test --locked
 
       - name: Dry run
@@ -65,4 +88,5 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         # Trusted publishing needs the crate to exist first; the first release uses the token.
+        # Dispatch with --ref v<version>: the `release` environment accepts tags only.
         run: cargo publish --locked # zizmor: ignore[use-trusted-publishing]

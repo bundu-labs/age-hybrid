@@ -6,6 +6,10 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- `curve25519-dalek` is updated from 5.0.0 to 5.1.0 (RUSTSEC-2026-0620).
+
 ## [0.2.4] - 2026-11-28
 
 The first release on crates.io, as **`bundu-age-hybrid`** (the library is still imported as `age_hybrid`). `v0.2.2` and `v0.2.3` were tagged but **never published**: `v0.2.2`'s publish dry run failed because the test step needed the Go `age` binary, and `v0.2.3` was built for an earlier crate name that was dropped before anything was uploaded. 0.2.4 has the same library code as both.
